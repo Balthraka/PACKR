@@ -42,3 +42,24 @@ test('the CDN scripts are pinned to exact versions and carry an integrity hash',
     assert.match(rest, /crossorigin="anonymous"/);
   }
 });
+
+test('the home-screen icon: three head lines, a relative manifest, clean PNGs', () => {
+  assert.match(page, /<meta name="theme-color" content="#[0-9a-fA-F]{6}">/);
+  assert.ok(page.includes('<link rel="apple-touch-icon" href="icons/icon-180.png">'));
+  assert.ok(page.includes('<link rel="manifest" href="icons/manifest.webmanifest">'));
+  const m = JSON.parse(readFileSync(join(ROOT, 'web/icons/manifest.webmanifest'), 'utf8'));
+  assert.equal(m.start_url, '../');   // relative, so it works under /PACKR/ and opens the app root
+  assert.equal(m.scope, '../');
+  assert.equal(m.display, 'browser'); // opens as a normal browser tab, so sign-in behaves as before
+  assert.deepEqual(m.icons.map((i) => i.sizes), ['192x192', '512x512']);
+  for (const i of m.icons) assert.ok(!/^(\/|[a-z]+:)/i.test(i.src), `${i.src} must be a relative path`);
+  for (const size of [180, 192, 512]) {
+    const png = readFileSync(join(ROOT, `web/icons/icon-${size}.png`));
+    assert.equal(png.readUInt32BE(16), size);
+    assert.equal(png.readUInt32BE(20), size);
+    // only image chunks: no text, EXIF or provenance data
+    const chunks = [];
+    for (let p = 8; p < png.length; p += 12 + png.readUInt32BE(p)) chunks.push(png.toString('latin1', p + 4, p + 8));
+    assert.ok(chunks.every((c) => ['IHDR', 'IDAT', 'IEND'].includes(c)), `icon-${size}.png has extra chunks: ${chunks}`);
+  }
+});
