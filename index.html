@@ -1932,12 +1932,11 @@ function TripHeader({trip,onHome,onRename,onSignOut,onDeleteAccount,user,onUpdat
     borderBottom:'1px solid var(--bd)',flexShrink:0}}>
 
     {/* Logo */}
-    <Logo size={26}/>
     <button onClick={onHome} className="bb"
-      style={{fontSize:22,color:'var(--am)',letterSpacing:3,padding:0,flexShrink:0,transition:'opacity .15s'}}
+      style={{display:'flex',alignItems:'center',gap:8,fontSize:22,color:'var(--am)',letterSpacing:3,padding:0,flexShrink:0,transition:'opacity .15s'}}
       onMouseEnter={e=>e.currentTarget.style.opacity='.65'}
       onMouseLeave={e=>e.currentTarget.style.opacity='1'}>
-      PACKR
+      <Logo size={26}/>PACKR
     </button>
     <span style={{color:'var(--bd)',fontSize:16,userSelect:'none',flexShrink:0}}>/</span>
     {tripNameEl}
@@ -2708,7 +2707,6 @@ function HomeScreen({trips,templates,onCreate,onSelect,onDelete,onRename,onDupli
     {confirmEl}
     <div style={{maxWidth:680,margin:'0 auto'}}>
 
-      <div style={{marginBottom:12}}><Logo size={56}/></div>
       <div className="bb" style={{fontSize:64,color:'var(--am)',letterSpacing:6,lineHeight:1,marginBottom:6}}>
         PACKR
       </div>
@@ -2955,7 +2953,7 @@ function Logo({size}){
 function LoadingScreen({message='Loading…'}){
   return <div style={{display:'flex',flexDirection:'column',height:'100%',
     background:'var(--bg)',alignItems:'center',justifyContent:'center',gap:14}}>
-    <Logo size={56}/>
+    <Logo size={40}/>
     <div className="bb" style={{fontSize:48,color:'var(--am)',letterSpacing:4}}>PACKR</div>
     <div style={{fontSize:13,color:'var(--tx3)'}}>{message}</div>
   </div>;
@@ -2995,7 +2993,7 @@ function AuthScreen({onSignedIn}){
   return <div style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center',
     padding:40,paddingBottom:'calc(40px + env(safe-area-inset-bottom))'}}>
     <div style={{width:340}}>
-      <div style={{display:'flex',justifyContent:'center',marginBottom:14}}><Logo size={72}/></div>
+      <div style={{display:'flex',justifyContent:'center',marginBottom:10}}><Logo size={48}/></div>
       <div className="bb" style={{fontSize:76,color:'var(--am)',letterSpacing:6,lineHeight:1,
         marginBottom:8,textAlign:'center'}}>PACKR</div>
       <div style={{fontSize:14,color:'var(--tx2)',marginBottom:48,letterSpacing:.5,textAlign:'center'}}>

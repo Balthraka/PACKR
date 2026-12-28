@@ -80,6 +80,8 @@ test('the icon is used everywhere: tab, share card, and in the app', () => {
     assert.ok(chunks.every((c) => ['IHDR', 'IDAT', 'IEND'].includes(c)), `${f} has extra chunks: ${chunks}`);
   }
   // the same image is shown in the app header, home and sign-in screens
-  assert.ok((page.match(/<Logo size=/g) || []).length >= 5);
+  assert.ok((page.match(/<Logo size=/g) || []).length >= 4);
+  // in the header the icon is part of the PACKR button that goes back to the home screen
+  assert.match(page, /<button onClick=\{onHome\} className="bb"[\s\S]{0,400}?>\s*<Logo size=\{\d+\}\/>PACKR\s*<\/button>/);
   assert.ok(page.includes('src="icons/icon-192.png"'));
 });
