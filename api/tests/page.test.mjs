@@ -63,3 +63,23 @@ test('the home-screen icon: three head lines, a relative manifest, clean PNGs', 
     assert.ok(chunks.every((c) => ['IHDR', 'IDAT', 'IEND'].includes(c)), `icon-${size}.png has extra chunks: ${chunks}`);
   }
 });
+
+test('the icon is used everywhere: tab, share card, and in the app', () => {
+  assert.ok(page.includes('<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">'));
+  const base = 'https://balthraka.github.io/PACKR/';
+  assert.ok(page.includes('<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">'));
+  assert.ok(page.includes('<meta property="og:image:width" content="1200">') && page.includes('<meta property="og:image:height" content="630">'));
+  for (const t of [`<meta property="og:image" content="${base}icons/og-image.png">`, `<meta property="og:url" content="${base}">`, '<meta property="og:title" content="Packr">', '<meta name="twitter:card" content="summary_large_image">']) assert.ok(page.includes(t), t);
+  assert.ok(page.includes('og:description') && page.includes('name="description"'));
+  for (const [f, w, h] of [['icon-32.png', 32, 32], ['og-image.png', 1200, 630]]) {  // the tab icon and the og:image exist, with the sizes the head lines claim
+    const png = readFileSync(join(ROOT, 'web/icons', f));
+    assert.equal(png.readUInt32BE(16), w);
+    assert.equal(png.readUInt32BE(20), h);
+    const chunks = [];
+    for (let p = 8; p < png.length; p += 12 + png.readUInt32BE(p)) chunks.push(png.toString('latin1', p + 4, p + 8));
+    assert.ok(chunks.every((c) => ['IHDR', 'IDAT', 'IEND'].includes(c)), `${f} has extra chunks: ${chunks}`);
+  }
+  // the same image is shown in the app header, home and sign-in screens
+  assert.ok((page.match(/<Logo size=/g) || []).length >= 5);
+  assert.ok(page.includes('src="icons/icon-192.png"'));
+});

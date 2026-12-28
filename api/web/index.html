@@ -7,6 +7,18 @@
 <meta name="theme-color" content="#0f1419">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="icons/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Smart packing for smarter travellers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Packr">
+<meta property="og:title" content="Packr">
+<meta property="og:description" content="Smart packing for smarter travellers">
+<meta property="og:url" content="https://balthraka.github.io/PACKR/">
+<meta property="og:image" content="https://balthraka.github.io/PACKR/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.15/babel.min.js" integrity="sha384-Ss/vAy5WJ/pgOuQj8fpWo8I/lIbCYJW0kNY8PbhsygEsxmwpdsXz47HC5+sIUypz" crossorigin="anonymous"></script>
@@ -1920,6 +1932,7 @@ function TripHeader({trip,onHome,onRename,onSignOut,onDeleteAccount,user,onUpdat
     borderBottom:'1px solid var(--bd)',flexShrink:0}}>
 
     {/* Logo */}
+    <Logo size={26}/>
     <button onClick={onHome} className="bb"
       style={{fontSize:22,color:'var(--am)',letterSpacing:3,padding:0,flexShrink:0,transition:'opacity .15s'}}
       onMouseEnter={e=>e.currentTarget.style.opacity='.65'}
@@ -2695,6 +2708,7 @@ function HomeScreen({trips,templates,onCreate,onSelect,onDelete,onRename,onDupli
     {confirmEl}
     <div style={{maxWidth:680,margin:'0 auto'}}>
 
+      <div style={{marginBottom:12}}><Logo size={56}/></div>
       <div className="bb" style={{fontSize:64,color:'var(--am)',letterSpacing:6,lineHeight:1,marginBottom:6}}>
         PACKR
       </div>
@@ -2935,9 +2949,13 @@ function ApplyWarningModal({conflicts,onClose}){
 
 /* ── RECOVERY SCREEN (password reset via email link) ─────────────── */
 /* ── LOADING SCREEN ──────────────────────────────────────────────── */
+function Logo({size}){
+  return <img src="icons/icon-192.png" width={size} height={size} alt="" style={{display:'block',flexShrink:0,borderRadius:Math.round(size*.22)}}/>;
+}
 function LoadingScreen({message='Loading…'}){
   return <div style={{display:'flex',flexDirection:'column',height:'100%',
     background:'var(--bg)',alignItems:'center',justifyContent:'center',gap:14}}>
+    <Logo size={56}/>
     <div className="bb" style={{fontSize:48,color:'var(--am)',letterSpacing:4}}>PACKR</div>
     <div style={{fontSize:13,color:'var(--tx3)'}}>{message}</div>
   </div>;
@@ -2977,6 +2995,7 @@ function AuthScreen({onSignedIn}){
   return <div style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center',
     padding:40,paddingBottom:'calc(40px + env(safe-area-inset-bottom))'}}>
     <div style={{width:340}}>
+      <div style={{display:'flex',justifyContent:'center',marginBottom:14}}><Logo size={72}/></div>
       <div className="bb" style={{fontSize:76,color:'var(--am)',letterSpacing:6,lineHeight:1,
         marginBottom:8,textAlign:'center'}}>PACKR</div>
       <div style={{fontSize:14,color:'var(--tx2)',marginBottom:48,letterSpacing:.5,textAlign:'center'}}>
@@ -3380,6 +3399,7 @@ function App(){
     {screen==='home'&&<>
       <div style={{display:'flex',alignItems:'center',padding:'0 16px',height:54,
         background:'var(--sf)',borderBottom:'1px solid var(--bd)',flexShrink:0,gap:8}}>
+        <Logo size={28}/>
         <div className="bb" style={{fontSize:24,color:'var(--am)',letterSpacing:3,flexShrink:0}}>PACKR</div>
         <div style={{flex:1,minWidth:0}}/>
         <SaveIndicator status={saveStatus}/>
